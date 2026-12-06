@@ -3,20 +3,27 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
 #include <array>
+#include <cmath>
+#include <vector>
 
-class Paletka1
+class Paletka
 {
 private:
     float x;
     float y;
-    float s;
-    float vx;
-    float h;
+    float s; //szerokosc paletki
+    float vx; // predkosc
+    float h; //wysokosc paletki
 
     sf::RectangleShape paletka;
 
 public:
-    Paletka1(float sx, float sy, float ss, float svx, float sh);
+    Paletka(float sx, float sy, float ss, float svx, float sh);
+
+    float getX() const;
+    float getY() const;
+    float getS() const;
+    float getH() const;
 
     void przesunLewo();
     void przesunPrawo();
@@ -24,7 +31,27 @@ public:
     void rysuj(sf::RenderWindow& okno);
 };
 
-Paletka1::Paletka1(float sx, float sy, float ss, float svx, float sh)
+float Paletka::getH() const
+{
+    return h;
+}
+
+float Paletka::getS() const
+{
+    return s;
+}
+
+float Paletka::getX() const
+{
+    return x;
+}
+
+float Paletka::getY() const
+{
+    return y;
+}
+
+Paletka::Paletka(float sx, float sy, float ss, float svx, float sh)
 {
     if (sx >= 0)
         x = sx;
@@ -42,21 +69,21 @@ Paletka1::Paletka1(float sx, float sy, float ss, float svx, float sh)
     paletka.setFillColor(sf::Color::Green);
 }
 
-void Paletka1::przesunLewo()
+void Paletka::przesunLewo()
 {
     x = x - vx;
     granice();
     paletka.setPosition({x, y});
 }
 
-void Paletka1::przesunPrawo()
+void Paletka::przesunPrawo()
 {
     x = x + vx;
     granice();
     paletka.setPosition({x, y});
 }
 
-void Paletka1::granice()
+void Paletka::granice()
 {
     if (x - s / 2.f < 0.f)
         x = s / 2.f;
@@ -65,33 +92,176 @@ void Paletka1::granice()
         x = 800.f - s / 2.f;
 }
 
-void Paletka1::rysuj(sf::RenderWindow& okno)
+void Paletka::rysuj(sf::RenderWindow& okno)
 {
     okno.draw(paletka);
 }
 
-class Pilka1
+
+
+class Blok : public sf::RectangleShape
+{
+private:
+    int m_HP;
+    bool m_czyZniszczony;
+    static const std::array<sf::Color, 4>m_colorLUT;
+
+public:
+    Blok(sf::Vector2f startPos, sf::Vector2f rozmiar, int L);
+
+    void trafienie();
+    void zmianaKoloru();
+    bool czyZniszczony() const;
+    bool kolizjaPilka();
+    void rysuj(sf::RenderTarget &target) const;
+};
+
+const std::array<sf::Color, 4> Blok::m_colorLUT = 
+{
+    sf::Color::Transparent, // L = 0
+    sf::Color::Red,         // L = 1
+    sf::Color::Yellow,      // L = 2
+    sf::Color::Blue         // L = 2
+    
+};
+
+Blok::Blok(sf::Vector2f startPos, sf::Vector2f rozmiar, int L)
+{
+    this->setPosition(startPos);
+    this->setSize(rozmiar);
+    this->setOutlineThickness(2.f);
+
+    m_HP = L;
+    m_czyZniszczony = false;
+
+    this->zmianaKoloru();
+}
+
+void Blok::trafienie()
+{
+    if(m_czyZniszczony == true)
+    {
+        return;
+    }
+
+    if(m_czyZniszczony == false)
+    {
+        m_HP = m_HP - 1;
+        this->zmianaKoloru();
+    }
+
+    if(m_HP <= 0)
+    {
+        m_czyZniszczony = true;
+    }
+}
+
+void Blok::zmianaKoloru()
+{
+    if(m_HP >= 0 && m_HP <= 3)
+    {
+        this->setFillColor(m_colorLUT[m_HP]);
+    }
+}
+
+bool Blok::czyZniszczony() const
+{
+    return m_czyZniszczony;
+}
+
+void Blok::rysuj(sf::RenderTarget &target) const
+{
+    if(m_czyZniszczony == false)
+    {
+        target.draw(*this);
+    }
+}
+
+
+
+class Pilka
 {
 private:
     float x;
     float y;
     float vx;
     float vy;
-    float r;
+    float r; // promien
 
     sf::CircleShape pilka;
 
 public:
-    Pilka1(float sx, float sy, float svx, float svy, float sr);
+    Pilka(float sx, float sy, float svx, float svy, float sr);
+
+    float getX() const;
+    float getY() const;
+    float getVX() const;
+    float getVY() const;
+    float getR() const;
 
     void przesun();
     void rysuj(sf::RenderWindow& okno);
     void odbijX();
     void odbijY();
     void granice();
+
+    bool kolizjaPaletka(const Paletka& p);
+    /* bool kolizjaBlok(const Blok& b); */
 };
 
-Pilka1::Pilka1(float sx, float sy, float svx, float svy, float sr)
+bool Pilka::kolizjaPaletka(const Paletka& p)
+{
+    float palX = p.getX();
+    float palY = p.getY();
+    float palS = p.getS();
+    float palH = p.getH();
+
+    if(x >= palX - palS/2 && x <= palX + palS/2 && y + r >= palY - palH/2 && y - r < palY - palH/2)
+    {
+        vy = -std::abs(vy);
+        y = (palY - palH/2) - r;
+        pilka.setPosition({x,y});
+        return true;
+    }
+
+    return false;
+
+}
+
+/*
+bool Pilka::kolizjaBlok(const Blok& b)
+{
+
+
+}
+*/
+
+float Pilka::getX() const
+{
+    return x;
+}
+
+float Pilka::getY() const
+{
+    return y;
+}
+
+float Pilka::getVY() const
+{
+    return vy;
+}
+
+float Pilka::getVX() const
+{
+    return vx;
+}
+
+float Pilka::getR() const
+{
+    return r;
+}
+
+Pilka::Pilka(float sx, float sy, float svx, float svy, float sr)
 {
     if (sx >= 0)
         x = sx;
@@ -113,29 +283,29 @@ Pilka1::Pilka1(float sx, float sy, float svx, float svy, float sr)
     pilka.setPosition({x, y});
 }
 
-void Pilka1::przesun()
+void Pilka::przesun()
 {
     x = x + vx;
     y = y + vy;
     pilka.setPosition({x, y});
 }
 
-void Pilka1::rysuj(sf::RenderWindow& okno)
+void Pilka::rysuj(sf::RenderWindow& okno)
 {
     okno.draw(pilka);
 }
 
-void Pilka1::odbijX()
+void Pilka::odbijX()
 {
     vx = -vx;
 }
 
-void Pilka1::odbijY()
+void Pilka::odbijY()
 {
     vy = -vy;
 }
 
-void Pilka1::granice()
+void Pilka::granice()
 {
     if(x - r <= 0.f)
     {
@@ -155,115 +325,48 @@ void Pilka1::granice()
         odbijY();
     }
 
+    /*
     if(y + r >= 600)
     {
         y = 600 - r;
         odbijY();
     }
-}
-/*
-const std::array<sf::Color, 4> Stone::m_colorLUT = {
-    sf::Color::Transparent, 
-    sf::Color::Red,         
-    sf::Color::Yellow,      
-    sf::Color::Blue         
-};
-
-class Bloki : public sf::RectangleShape
-{
-    private:
-        int m_HP;
-        bool m_czyZniszczony;
-        static const std::array<sf::Color, 4> m_colorLUT;
-
-    public:
-
-};
-
-Bloki(sf::Vector2f startPos, sf::Vector2f rozmiar, int L)
-{
-    
-    this->setPosition(startPos{20.f, 100.f});
-    this->setSize(rozmiar{60.f, 10.f});
-
-
-    Bloki.czyZniszczony();
-    Bloki.zmianaKoloru();
-    Bloki.trafienie();
-    Bloki.zmianaKoloru();
+    */
 }
 
-void Bloki::trafienie()
-{
 
-    if(HP = 3)
-    {
-        HP = HP - 1;
-    }
-    if(HP = 2)
-    {
-        HP = HP - 1;
-    }
-    if(HP = 1)
-    {
-        HP = HP - 1;
-    }
-}
 
-void Bloki::zmianaKoloru()
-{
-
-    if(HP = 3)
-    {
-        this->setFillColor(Blue)
-    }
-
-    if(HP =2)
-    {
-        this->setFillColor(Yellow)
-    }
-
-    if(HP = 1)
-    {
-        this->setFillColor(Red)
-    }
-
-    if(HP = 0)
-    {
-        this->setFillColor(Transparent)
-    }
-}
-
-bool Bloki::czyZniszczony()
-{
-    if(HP > 0)
-    {
-        czyZniszczony = false;
-    }
-
-    if(HP <= 0)
-    {
-        czyZniczony = true;
-    }
-}
-
-void rysuj(sf::RenderTarget &target) const
-{
-    if(czyZniszczony = false;)
-    {
-
-    }
-}
-
-*/
 
 int main()
 {
-    sf::RenderWindow okno(sf::VideoMode({800, 600}), "okno");
+    const float WIDTH = 800.f;
+    const float HEIGHT = 600.f;
+    sf::RenderWindow okno(sf::VideoMode({(unsigned)WIDTH, (unsigned)HEIGHT}), "okno");
     okno.setFramerateLimit(60);
 
-    Paletka1 paletka(400.f, 550.f, 100.f, 15.f, 20.f);
-    Pilka1 pilka(400.f, 300.f, 3.f, 3.f, 10.f);
+    Paletka paletka(400.f, 550.f, 100.f, 15.f, 20.f);
+    Pilka pilka(400.f, 300.f, 3.f, 3.f, 10.f);
+
+    std::vector<Blok>bloki;
+    const int ILOSC_KOLUMN = 6;
+    const int ILOSC_WIERSZY = 7;
+    const float ROZMIAR_BLOKU_Y = 25.f;
+    const float ROZMIAR_BLOKU_X = (WIDTH - (ILOSC_KOLUMN + 1) * 2.f)/ILOSC_KOLUMN;
+
+    for(int x = 0; x < ILOSC_KOLUMN; x++)
+    {
+        float posX = 2.f + x * (ROZMIAR_BLOKU_X + 2.f);
+
+        for(int y = 0; y < ILOSC_WIERSZY; y++)
+        {
+            float posY = 50.f + y * (ROZMIAR_BLOKU_Y + 2.f);
+            int L = (y < 1) ? 3:(y<3) ? 2:1;
+            bloki.emplace_back(sf::Vector2f{posX, posY}, sf::Vector2f{ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y}, L);
+        }
+    }
+
+    bool idzLewo = false; // sterowanie klawiszami
+    bool idzPrawo = false; // sterowanie klawiszami
 
     while (okno.isOpen())
     {
@@ -273,21 +376,67 @@ int main()
             {
                 okno.close();
             }
+        
 
-        if (const sf::Event::KeyPressed* keyPressed = event->getIf<sf::Event::KeyPressed>())
-        {
-            if (keyPressed->code == sf::Keyboard::Key::A)
+            if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) // rozwiazanie  poruszanie sie z Gemini
+            {
+                if (keyPressed->code == sf::Keyboard::Key::A || keyPressed->code == sf::Keyboard::Key::Left)
+                    idzLewo = true;
+                if (keyPressed->code == sf::Keyboard::Key::D || keyPressed->code == sf::Keyboard::Key::Right)
+                    idzPrawo = true;
+            }
+
+            if (const auto* keyReleased = event->getIf<sf::Event::KeyReleased>())
+            {
+                if (keyReleased->code == sf::Keyboard::Key::A || keyReleased->code == sf::Keyboard::Key::Left)
+                    idzLewo = false;
+                if (keyReleased->code == sf::Keyboard::Key::D || keyReleased->code == sf::Keyboard::Key::Right)
+                    idzPrawo = false;
+            }
+        }
+
+        if (idzLewo)
             paletka.przesunLewo();
-
-            if (keyPressed->code == sf::Keyboard::Key::D)
+        if (idzPrawo)
             paletka.przesunPrawo();
+
+
+/*
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::A))
+        {
+        paletka.przesunLewo();
         }
 
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::D))
+        {
+        paletka.przesunPrawo();
         }
 
+nie dziala poruszanie sie przyciskami
+*/
+
+        
         pilka.przesun();
         pilka.granice();
+
+        if(pilka.kolizjaPaletka(paletka))
+        {
+            std::cout<<"Odbicie od paletki\n";
+        }
+
+        if(pilka.getY() - pilka.getR() > HEIGHT)
+        {
+            std::cout<<"PRZEGRALES\n";
+            okno.close();
+        }
+
         okno.clear();
+
+        for(int i = 0; i < bloki.size(); i++)
+        {
+            bloki[i].rysuj(okno);
+        }
+
         paletka.rysuj(okno);
         pilka.rysuj(okno);
         okno.display();
