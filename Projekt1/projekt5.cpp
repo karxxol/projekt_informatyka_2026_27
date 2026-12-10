@@ -3,7 +3,6 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
 #include <array>
-#include <cmath>
 #include <vector>
 
 class Paletka
@@ -112,7 +111,6 @@ public:
     void trafienie();
     void zmianaKoloru();
     bool czyZniszczony() const;
-    bool kolizjaPilka();
     void rysuj(sf::RenderTarget &target) const;
 };
 
@@ -206,7 +204,7 @@ public:
     void granice();
 
     bool kolizjaPaletka(const Paletka& p);
-    /* bool kolizjaBlok(const Blok& b); */
+    // bool kolizjaBlok(const Blok& b);
 };
 
 bool Pilka::kolizjaPaletka(const Paletka& p)
@@ -228,10 +226,13 @@ bool Pilka::kolizjaPaletka(const Paletka& p)
 
 }
 
-/*
-bool Pilka::kolizjaBlok(const Blok& b)
-{
 
+/* bool Pilka::kolizjaBlok(const Blok& b)
+{
+    if(m_czyZniszczony == true)
+    {
+        return;
+    }
 
 }
 */
