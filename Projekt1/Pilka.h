@@ -27,6 +27,7 @@ public:
     void odbijX();
     void odbijY();
     void granice();
+    void update();
 
     bool kolizjaPaletka(const Paletka& p);
     bool kolizjaBlok(const Blok& b);

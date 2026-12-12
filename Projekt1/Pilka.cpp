@@ -156,3 +156,9 @@ void Pilka::granice()
     }
     */
 }
+
+void Pilka::update()
+{
+    przesun();
+    granice();
+}

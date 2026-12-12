@@ -1,17 +1,15 @@
 #include "Game.h"
 #include <iostream>
 
-Game::Game()
+Game::Game():
+
+    m_window(sf::VideoMode({(unsigned)WIDTH, (unsigned)HEIGHT}), "okno"),
+    m_paletka(400.f, 550.f, 100.f, 15.f, 20.f),
+    m_pilka(400.f, 300.f, 3.f, 3.f, 10.f)
+
 {
-    const float WIDTH = 800.f;
-    const float HEIGHT = 600.f;
-    sf::RenderWindow okno(sf::VideoMode({(unsigned)WIDTH, (unsigned)HEIGHT}), "okno");
-    okno.setFramerateLimit(60);
+    m_window.setFramerateLimit(60);
 
-    Paletka paletka(400.f, 550.f, 100.f, 15.f, 20.f);
-    Pilka pilka(400.f, 300.f, 3.f, 3.f, 10.f);
-
-    std::vector<Blok>bloki;
     const int ILOSC_KOLUMN = 6;
     const int ILOSC_WIERSZY = 7;
     const float ROZMIAR_BLOKU_Y = 25.f;
@@ -25,54 +23,47 @@ Game::Game()
         {
             float posY = 50.f + y * (ROZMIAR_BLOKU_Y + 2.f);
             int L = (y < 1) ? 3:(y<3) ? 2:1;
-            bloki.emplace_back(sf::Vector2f{posX, posY}, sf::Vector2f{ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y}, L);
+            m_bloki.emplace_back(sf::Vector2f{posX, posY}, sf::Vector2f{ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y}, L);
         }
     }
 
-    bool idzLewo = false; // sterowanie klawiszami
-    bool idzPrawo = false; // sterowanie klawiszami
 }
 
 void Game::run()
 {
-    while (okno.isOpen())
+    while (m_window.isOpen())
     {
-        void processEvents()
+        sf::Time dt = m_deltaClock.restart();
+        processEvents();
+        update(dt);
+        render();
     }
 }
 
 void Game::processEvents()
 {
-    while (const std::optional event = okno.pollEvent())
-        {
-            if (event->is<sf::Event::Closed>())
-            {
-                okno.close();
-            }
-        
-
-            if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) // rozwiazanie  poruszanie sie z Gemini
-            {
-                if (keyPressed->code == sf::Keyboard::Key::A || keyPressed->code == sf::Keyboard::Key::Left)
-                    idzLewo = true;
-                if (keyPressed->code == sf::Keyboard::Key::D || keyPressed->code == sf::Keyboard::Key::Right)
-                    idzPrawo = true;
-            }
-
-            if (const auto* keyReleased = event->getIf<sf::Event::KeyReleased>())
-            {
-                if (keyReleased->code == sf::Keyboard::Key::A || keyReleased->code == sf::Keyboard::Key::Left)
-                    idzLewo = false;
-                if (keyReleased->code == sf::Keyboard::Key::D || keyReleased->code == sf::Keyboard::Key::Right)
-                    idzPrawo = false;
-            }
+    while (const std::optional event = m_window.pollEvent())
+    {
+        if (event->is<sf::Event::Closed>())
+        {    
+            m_window.close();
         }
 
-        if (idzLewo)
-            paletka.przesunLewo();
-        if (idzPrawo)
-            paletka.przesunPrawo();
+        if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) // rozwiazanie  poruszanie sie z Gemini
+        {
+            if (keyPressed->code == sf::Keyboard::Key::A || keyPressed->code == sf::Keyboard::Key::Left)
+                    m_paletka.idzLewo = true;
+            if (keyPressed->code == sf::Keyboard::Key::D || keyPressed->code == sf::Keyboard::Key::Right)
+                    m_paletka.idzPrawo = true;
+        }
 
+        if (const auto* keyReleased = event->getIf<sf::Event::KeyReleased>())
+        {
+            if (keyReleased->code == sf::Keyboard::Key::A || keyReleased->code == sf::Keyboard::Key::Left)
+                    m_paletka.idzLewo = false;
+            if (keyReleased->code == sf::Keyboard::Key::D || keyReleased->code == sf::Keyboard::Key::Right)
+                    m_paletka.idzPrawo = false;
+        }
 
 /*
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::A))
@@ -87,44 +78,53 @@ void Game::processEvents()
 
 nie dziala poruszanie sie przyciskami
 */
+    }
+}
 
-        
-        pilka.przesun();
-        pilka.granice();
+void Game::update(sf::Time dt)
+{
+    m_paletka.update();
+    m_pilka.update();
 
-        if(pilka.kolizjaPaletka(paletka))
+    for(int i = 0; i < m_bloki.size(); i++)
+    {
+        if(m_pilka.kolizjaBlok(m_bloki[i]) == true)
         {
-            std::cout<<"Odbicie od paletki\n";
-        }
+            m_bloki[i].trafienie();
 
-        if(pilka.getY() - pilka.getR() > HEIGHT)
-        {
-            std::cout<<"PRZEGRALES\n";
-            okno.close();
+            if(m_bloki[i].czyZniszczony() == true)
+            {
+                m_bloki.erase(m_bloki.begin() + i);
+            }
+        break;
         }
+    }
 
-        void render()
-    
+    if(m_pilka.kolizjaPaletka(m_paletka))
+    {
+        std::cout<<"Odbicie od paletki\n";
+    }
+
+    if(m_pilka.getY() - m_pilka.getR() > HEIGHT)
+    {
+        std::cout<<"PRZEGRALES\n";
+        m_window.close();
+    }
 }
 
 
-void update(sf:: Time dt)
+void Game::render()
 {
+    m_window.clear();
 
-}
+    for(int i = 0; i < m_bloki.size(); i++)
+    {
+        m_bloki[i].rysuj(m_window);
+    }
 
-void render()
-{
-    okno.clear();
-
-        for(int i = 0; i < bloki.size(); i++)
-        {
-            bloki[i].rysuj(okno);
-        }
-
-    paletka.rysuj(okno);
-    pilka.rysuj(okno);
-    okno.display();
+    m_paletka.rysuj(m_window);
+    m_pilka.rysuj(m_window);
+    m_window.display();
 
 }
 

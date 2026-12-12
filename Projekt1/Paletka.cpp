@@ -66,3 +66,15 @@ void Paletka::rysuj(sf::RenderWindow& okno)
     okno.draw(paletka);
 }
 
+void Paletka::update()
+{
+    if (idzLewo)
+        {
+            przesunLewo();
+        }
+
+        if (idzPrawo)
+        {
+            przesunPrawo();
+        }
+}
