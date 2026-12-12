@@ -7,7 +7,7 @@ bool Pilka::kolizjaPaletka(const Paletka& p)
     float palS = p.getS();
     float palH = p.getH();
 
-    if(x >= palX - palS/2 && x <= palX + palS/2 && y + r >= palY - palH/2 && y - r < palY - palH/2)
+    if(x + r >= palX - palS/2 && x - r <= palX + palS/2 && y + r >= palY - palH/2 && y - r < palY + palH/2)
     {
         vy = -std::abs(vy);
         y = (palY - palH/2) - r;
