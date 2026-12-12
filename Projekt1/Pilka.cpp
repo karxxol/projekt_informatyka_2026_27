@@ -22,15 +22,40 @@ bool Pilka::kolizjaPaletka(const Paletka& p)
 
 bool Pilka::kolizjaBlok(const Blok& b)
 {
-    if(m_czyZniszczony == true)
+    if(b.czyZniszczony() == true)
     {
         return false;
     }
 
-    Pilka.getGlobalBounderies()
-    {
+    float blokX = b.getPosition().x;
+    float blokY = b.getPosition().y;
+    float blokS = b.getSize().x;
+    float blokH = b.getSize().y;
 
+    if(x + r >= blokX && x -r <= blokX + blokS && y + r >= blokY && y - r <= blokY + blokH)
+    {
+       float Lewa = (x + r) - blokX;
+       float Prawa = (blokX + blokS) - (x -r);
+       float Gora = (y + r) - blokY;
+       float Dol = (blokY + blokH) - (y -r);
+       
+       float minX = std::min(Lewa, Prawa);
+       float minY = std::min(Gora, Dol);
+
+       if(minX <= minY)
+       {
+        odbijX();
+       }
+
+       if(minX >= minY)
+       {
+        odbijY();
+       }
+
+       return true;
     }
+
+    return false;
 }
 
 
