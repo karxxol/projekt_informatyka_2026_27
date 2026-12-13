@@ -23,21 +23,23 @@ int main()
             }
 
             if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
-			{//obsluga menu z poziomu klawiszy (strzalki)
-				if (keyPressed->scancode == sf::Keyboard::Scancode::Up)
-				{
-					menu.myDelay(250);
-					menu.przesunG();
-				}
-					
-				if (keyPressed->scancode == sf::Keyboard::Scancode::Down)
-				{
-					menu.myDelay(250);
-					menu.przesunD();
-				}
-
+			{
 				if (currentState == GameState::Menu)
-				{//uruchamianie procedur na skutek wyboru menu (wybor poziomu menu to ENTER))
+				{
+                    //obsluga menu z poziomu klawiszy (strzalki)
+				    if (keyPressed->scancode == sf::Keyboard::Scancode::Up)
+				    {
+					    menu.myDelay(250);
+					    menu.przesunG();
+				    }
+					
+				    if (keyPressed->scancode == sf::Keyboard::Scancode::Down)
+				    {
+					    menu.myDelay(250);
+					    menu.przesunD();
+				    }
+                    
+                    //uruchamianie procedur na skutek wyboru menu (wybor poziomu menu to ENTER))
 					if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 0)
 					{
 						currentState = GameState::Playing;
@@ -52,6 +54,16 @@ int main()
 					{
 						currentState = GameState::Exiting;
 					}
+                }
+
+                if (keyPressed->scancode == sf::Keyboard::Scancode::Escape && currentState == GameState::Playing)
+                {
+                    currentState = GameState::Menu;
+                }
+
+                if (keyPressed->scancode == sf::Keyboard::Scancode::Escape && currentState == GameState::Scores)
+                {
+                    currentState = GameState::Menu;
                 }
             }	
         }
