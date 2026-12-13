@@ -5,19 +5,18 @@ const std::array<sf::Color, 4> Blok::m_colorLUT =
     sf::Color::Transparent, // L = 0
     sf::Color::Red,         // L = 1
     sf::Color::Yellow,      // L = 2
-    sf::Color::Blue         // L = 2
+    sf::Color::Blue         // L = 3
     
 };
 
-Blok::Blok(sf::Vector2f startPos, sf::Vector2f rozmiar, int L)
+Blok::Blok(sf::Vector2f startPos, sf::Vector2f rozmiar, int L):
+m_HP(L),
+m_czyZniszczony(false)
 {
     this->setPosition(startPos);
     this->setSize(rozmiar);
     this->setOutlineThickness(2.f);
-
-    m_HP = L;
-    m_czyZniszczony = false;
-
+    this->setOutlineColor(sf::Color::Black);
     this->zmianaKoloru();
 }
 

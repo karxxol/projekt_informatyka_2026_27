@@ -61,20 +61,20 @@ void Paletka::granice()
         x = 800.f - s / 2.f;
 }
 
-void Paletka::rysuj(sf::RenderWindow& okno)
+void Paletka::rysuj(sf::RenderTarget &target)
 {
-    okno.draw(paletka);
+    target.draw(paletka);
 }
 
 void Paletka::update()
 {
-    if (idzLewo)
-        {
-            przesunLewo();
-        }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Left))
+    {
+        przesunLewo();
+    }
 
-        if (idzPrawo)
-        {
-            przesunPrawo();
-        }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Right))
+    {
+        przesunPrawo();
+    }
 }

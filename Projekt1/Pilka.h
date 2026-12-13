@@ -23,7 +23,7 @@ public:
     float getR() const;
 
     void przesun();
-    void rysuj(sf::RenderWindow& okno);
+    void rysuj(sf::RenderTarget &target);
     void odbijX();
     void odbijY();
     void granice();

@@ -15,14 +15,13 @@ Game::Game():
     const float ROZMIAR_BLOKU_Y = 25.f;
     const float ROZMIAR_BLOKU_X = (WIDTH - (ILOSC_KOLUMN + 1) * 2.f)/ILOSC_KOLUMN;
 
-    for(int x = 0; x < ILOSC_KOLUMN; x++)
+    for(int y = 0; y < ILOSC_WIERSZY; y++)
     {
-        float posX = 2.f + x * (ROZMIAR_BLOKU_X + 2.f);
-
-        for(int y = 0; y < ILOSC_WIERSZY; y++)
+        float posY = 50.f + y * (ROZMIAR_BLOKU_Y + 2.f);
+        int L = (y < 1) ? 3:(y<3) ? 2:1;
+        for(int x = 0; x < ILOSC_KOLUMN; x++)
         {
-            float posY = 50.f + y * (ROZMIAR_BLOKU_Y + 2.f);
-            int L = (y < 1) ? 3:(y<3) ? 2:1;
+            float posX = 2.f + x * (ROZMIAR_BLOKU_X + 2.f);
             m_bloki.emplace_back(sf::Vector2f{posX, posY}, sf::Vector2f{ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y}, L);
         }
     }
@@ -48,36 +47,6 @@ void Game::processEvents()
         {    
             m_window.close();
         }
-
-        if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) // rozwiazanie  poruszanie sie z Gemini
-        {
-            if (keyPressed->code == sf::Keyboard::Key::A || keyPressed->code == sf::Keyboard::Key::Left)
-                    m_paletka.idzLewo = true;
-            if (keyPressed->code == sf::Keyboard::Key::D || keyPressed->code == sf::Keyboard::Key::Right)
-                    m_paletka.idzPrawo = true;
-        }
-
-        if (const auto* keyReleased = event->getIf<sf::Event::KeyReleased>())
-        {
-            if (keyReleased->code == sf::Keyboard::Key::A || keyReleased->code == sf::Keyboard::Key::Left)
-                    m_paletka.idzLewo = false;
-            if (keyReleased->code == sf::Keyboard::Key::D || keyReleased->code == sf::Keyboard::Key::Right)
-                    m_paletka.idzPrawo = false;
-        }
-
-/*
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::A))
-        {
-        paletka.przesunLewo();
-        }
-
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::D))
-        {
-        paletka.przesunPrawo();
-        }
-
-nie dziala poruszanie sie przyciskami
-*/
     }
 }
 

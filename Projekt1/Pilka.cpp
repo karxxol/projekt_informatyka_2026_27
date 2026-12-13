@@ -113,9 +113,9 @@ void Pilka::przesun()
     pilka.setPosition({x, y});
 }
 
-void Pilka::rysuj(sf::RenderWindow& okno)
+void Pilka::rysuj(sf::RenderTarget &target)
 {
-    okno.draw(pilka);
+    target.draw(pilka);
 }
 
 void Pilka::odbijX()

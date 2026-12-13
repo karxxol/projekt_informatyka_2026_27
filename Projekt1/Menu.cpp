@@ -1,5 +1,4 @@
 #include "Menu.h"
-#define MAX_LICZBA_POZIOMOW 3
 
 Menu::Menu(float width, float height)
 {	//laduj czcionke
