@@ -2,14 +2,11 @@
 #include <iostream>
 
 Game::Game():
-
-    m_window(sf::VideoMode({(unsigned)WIDTH, (unsigned)HEIGHT}), "okno"),
+    m_czyPrzegrana(false),
     m_paletka(400.f, 550.f, 100.f, 15.f, 20.f),
     m_pilka(400.f, 300.f, 3.f, 3.f, 10.f)
 
 {
-    m_window.setFramerateLimit(60);
-
     const int ILOSC_KOLUMN = 6;
     const int ILOSC_WIERSZY = 7;
     const float ROZMIAR_BLOKU_Y = 25.f;
@@ -28,26 +25,9 @@ Game::Game():
 
 }
 
-void Game::run()
+bool Game::czyPrzegrana() const
 {
-    while (m_window.isOpen())
-    {
-        sf::Time dt = m_deltaClock.restart();
-        processEvents();
-        update(dt);
-        render();
-    }
-}
-
-void Game::processEvents()
-{
-    while (const std::optional event = m_window.pollEvent())
-    {
-        if (event->is<sf::Event::Closed>())
-        {    
-            m_window.close();
-        }
-    }
+    return m_czyPrzegrana;
 }
 
 void Game::update(sf::Time dt)
@@ -77,23 +57,19 @@ void Game::update(sf::Time dt)
     if(m_pilka.getY() - m_pilka.getR() > HEIGHT)
     {
         std::cout<<"PRZEGRALES\n";
-        m_window.close();
+        m_czyPrzegrana = true;
     }
 }
 
 
-void Game::render()
+void Game::render(sf::RenderTarget& target)
 {
-    m_window.clear();
-
     for(int i = 0; i < m_bloki.size(); i++)
     {
-        m_bloki[i].rysuj(m_window);
+        m_bloki[i].rysuj(target);
     }
 
-    m_paletka.rysuj(m_window);
-    m_pilka.rysuj(m_window);
-    m_window.display();
-
+    m_paletka.rysuj(target);
+    m_pilka.rysuj(target);
 }
 

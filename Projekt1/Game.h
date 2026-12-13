@@ -7,19 +7,14 @@ class Game
 private:
     const float WIDTH = 800.f;
     const float HEIGHT = 600.f;
-
-    sf::RenderWindow m_window;
-    sf::Clock m_deltaClock;
     Paletka m_paletka;
     Pilka m_pilka;
     std::vector<Blok> m_bloki;
-
-    void processEvents();
-    void update(sf::Time dt);
-    void render();
-
+    bool m_czyPrzegrana;
 public:
     Game();
-    void run();
+    void update(sf::Time dt);
+    void render(sf::RenderTarget& target);
+    bool czyPrzegrana() const;
 };
 

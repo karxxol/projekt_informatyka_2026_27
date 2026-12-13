@@ -147,14 +147,6 @@ void Pilka::granice()
         y = r;
         odbijY();
     }
-
-    /*
-    if(y + r >= 600)
-    {
-        y = 600 - r;
-        odbijY();
-    }
-    */
 }
 
 void Pilka::update()

@@ -69,7 +69,7 @@ void Menu::przesunD()
 }
 
 //funklcja opozniajaca
-void myDelay(int opoznienie)
+void Menu::myDelay(int opoznienie)
 {
 	sf::Clock zegar;
 	sf::Time czas;

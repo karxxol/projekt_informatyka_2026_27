@@ -9,13 +9,12 @@ private:
 	sf::Font font;
 	std::vector <sf::Text>menu;//tablica elementow Text
 	int selectedItem = 0;
-
-
 public:
 	Menu(float width, float height);
 	~Menu() {};
 	void przesunG();//przesun do gory
 	void przesunD();//przesun w dol
+	void myDelay(int opoznienie);
 	int getSelectedItem() { return selectedItem; }//zwroc poziom menu
 	void draw(sf::RenderWindow &window);//rysuj menu w oknie
 };
