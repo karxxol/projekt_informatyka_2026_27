@@ -1,7 +1,7 @@
+#pragma once
 #include <SFML/Graphics.hpp>
 #include <vector>
 #define MAX_LICZBA_POZIOMOW 3
-#pragma once
 
 class Menu
 {

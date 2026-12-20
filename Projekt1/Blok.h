@@ -1,6 +1,6 @@
+#pragma once
 #include <SFML/Graphics.hpp>
 #include <array>
-#pragma once
 
 class Blok : public sf::RectangleShape
 {

@@ -1,5 +1,4 @@
 #include "Blok.h"
-#pragma once
 
 const std::array<sf::Color, 4> Blok::m_colorLUT = 
 {

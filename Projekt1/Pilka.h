@@ -1,7 +1,7 @@
+#pragma once
 #include <SFML/Graphics.hpp>
 #include "Paletka.h"
 #include "Blok.h"
-#pragma once
 
 class Pilka
 {

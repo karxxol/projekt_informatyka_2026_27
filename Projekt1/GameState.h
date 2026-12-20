@@ -1,12 +1,15 @@
+#pragma once
 #include <SFML/Window.hpp>
 #include <vector>
 #include "Game.h"
-#pragma once
 
 struct BlockData
 {
     float x, y;
     int hp;
+    float sx = x(sx);
+    float sy = y(sy);
+    float hp = hp(shp);
 };
 
 class GameState

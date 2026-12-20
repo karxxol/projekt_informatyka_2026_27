@@ -1,6 +1,5 @@
 #include "Game.h"
 #include <iostream>
-#pragma once
 
 Game::Game():
     m_czyPrzegrana(false),

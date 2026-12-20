@@ -1,5 +1,4 @@
 #include "Paletka.h"
-#pragma once
 
 float Paletka::getH() const
 {

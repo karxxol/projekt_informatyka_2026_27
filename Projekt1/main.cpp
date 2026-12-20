@@ -1,7 +1,6 @@
 #include "Game.h"
 #include "Menu.h"
 #include <iostream>
-#pragma once
 
 enum class StanGry { Menu, Playing, Scores, Exiting };
 
