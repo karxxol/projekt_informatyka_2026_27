@@ -1,4 +1,5 @@
 #include "Blok.h"
+#pragma once
 
 const std::array<sf::Color, 4> Blok::m_colorLUT = 
 {
@@ -60,3 +61,7 @@ void Blok::rysuj(sf::RenderTarget &target) const
     }
 }
 
+int Blok::getHP() const
+{
+    return m_HP;
+}

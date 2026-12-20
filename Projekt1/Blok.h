@@ -1,5 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include <array>
+#pragma once
 
 class Blok : public sf::RectangleShape
 {
@@ -15,5 +16,6 @@ public:
     void zmianaKoloru();
     bool czyZniszczony() const;
     void rysuj(sf::RenderTarget &target) const;
+    int getHP() const;
 };
 

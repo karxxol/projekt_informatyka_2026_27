@@ -1,6 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
 #include "Pilka.h"
+#pragma once
 
 class Game
 {

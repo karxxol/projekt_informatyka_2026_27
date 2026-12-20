@@ -1,8 +1,9 @@
 #include "Game.h"
 #include "Menu.h"
 #include <iostream>
+#pragma once
 
-enum class GameState { Menu, Playing, Scores, Exiting };
+enum class StanGry { Menu, Playing, Scores, Exiting };
 
 int main()
 {
@@ -10,7 +11,7 @@ int main()
     window.setFramerateLimit(60);
     Menu menu(window.getSize().x, window.getSize().y);
     Game game;
-    GameState currentState = GameState::Menu;
+    StanGry currentState = StanGry::Menu;
     sf::Clock m_deltaClock;
 
     while (window.isOpen())
@@ -24,7 +25,7 @@ int main()
 
             if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
 			{
-				if (currentState == GameState::Menu)
+				if (currentState == StanGry::Menu)
 				{
                     //obsluga menu z poziomu klawiszy (strzalki)
 				    if (keyPressed->scancode == sf::Keyboard::Scancode::Up)
@@ -42,56 +43,56 @@ int main()
                     //uruchamianie procedur na skutek wyboru menu (wybor poziomu menu to ENTER))
 					if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 0)
 					{
-						currentState = GameState::Playing;
+						currentState = StanGry::Playing;
 					}
 						
 					if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 1)
 					{
-						currentState = GameState::Scores;
+						currentState = StanGry::Scores;
 					}
 						
 					if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2)
 					{
-						currentState = GameState::Exiting;
+						currentState = StanGry::Exiting;
 					}
                 }
 
-                if (keyPressed->scancode == sf::Keyboard::Scancode::Escape && currentState == GameState::Playing)
+                if (keyPressed->scancode == sf::Keyboard::Scancode::Escape && currentState == StanGry::Playing)
                 {
-                    currentState = GameState::Menu;
+                    currentState = StanGry::Menu;
                 }
 
-                if (keyPressed->scancode == sf::Keyboard::Scancode::Escape && currentState == GameState::Scores)
+                if (keyPressed->scancode == sf::Keyboard::Scancode::Escape && currentState == StanGry::Scores)
                 {
-                    currentState = GameState::Menu;
+                    currentState = StanGry::Menu;
                 }
             }	
         }
 
         sf::Time dt = m_deltaClock.restart();
 
-        if(currentState == GameState::Playing)
+        if(currentState == StanGry::Playing)
         {
             game.update(dt);
 
             if(game.czyPrzegrana() == true)
             {
-                currentState = GameState::Exiting;
+                currentState = StanGry::Exiting;
             }
         }
 
-        if(currentState == GameState::Exiting)
+        if(currentState == StanGry::Exiting)
         {
             window.close();
         }
 
         window.clear();
 
-        if(currentState == GameState::Menu)
+        if(currentState == StanGry::Menu)
         {
 			menu.draw(window);
         }
-        else if(currentState == GameState::Playing)
+        else if(currentState == StanGry::Playing)
         {
             game.render(window);
         }

@@ -1,4 +1,5 @@
 #include "Menu.h"
+#pragma once
 
 Menu::Menu(float width, float height)
 {	//laduj czcionke

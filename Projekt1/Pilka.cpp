@@ -1,4 +1,5 @@
 #include "Pilka.h"
+#pragma once
 
 bool Pilka::kolizjaPaletka(const Paletka& p)
 {
