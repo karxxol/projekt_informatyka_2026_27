@@ -17,5 +17,8 @@ public:
     void update(sf::Time dt);
     void render(sf::RenderTarget& target);
     bool czyPrzegrana() const;
+    Paletka& getPaletka();
+    Pilka& getPilka();
+    std::vector<Blok>& getBloki();
 };
 

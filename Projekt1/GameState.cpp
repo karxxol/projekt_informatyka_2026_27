@@ -15,19 +15,18 @@ void GameState::capture(const Paletka& p, const Pilka& b, const std::vector<Blok
 
     blocks.clear();
 
-    for(int i = 0; i < s.size(), )i++
+    for(int i = 0; i < s.size(); i++)
     {
-        Blok.getPosition().x;
-        Blok.getPosition().y;
-        Blok.getHP();
-        blocks.emplace_back();
+        float blokX = s[i].getPosition().x;
+        float blokY = s[i].getPosition().y;
+        int hp = s[i].getHP();
+        blocks.emplace_back(blokX, blokY, hp);
     }
     
 }
 
-bool saveToFIle(const std::string& savegame.txt)
+/* bool saveToFIle(const std::string& savegame.txt)
 {
     std::ofstream file(savegame.txt)
-    
-
 }
+*/

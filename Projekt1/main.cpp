@@ -1,5 +1,6 @@
 #include "Game.h"
 #include "Menu.h"
+#include "GameState.h"
 #include <iostream>
 
 enum class StanGry { Menu, Playing, Scores, Exiting };
@@ -10,6 +11,7 @@ int main()
     window.setFramerateLimit(60);
     Menu menu(window.getSize().x, window.getSize().y);
     Game game;
+    GameState gamestate;
     StanGry currentState = StanGry::Menu;
     sf::Clock m_deltaClock;
 
@@ -64,6 +66,11 @@ int main()
                 if (keyPressed->scancode == sf::Keyboard::Scancode::Escape && currentState == StanGry::Scores)
                 {
                     currentState = StanGry::Menu;
+                }
+
+                if (keyPressed->scancode == sf::Keyboard::Scancode::P && currentState == StanGry::Playing)
+                {
+                    gamestate.capture(game.getPaletka(), game.getPilka(), game.getBloki());
                 }
             }	
         }

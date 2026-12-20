@@ -73,3 +73,18 @@ void Game::render(sf::RenderTarget& target)
     m_pilka.rysuj(target);
 }
 
+Paletka& Game::getPaletka()
+{
+    return m_paletka;
+}
+Pilka& Game::getPilka()
+
+{
+    return m_pilka;
+}
+std::vector<Blok>& Game::getBloki()
+
+{
+    return m_bloki;
+}
+

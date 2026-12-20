@@ -7,9 +7,13 @@ struct BlockData
 {
     float x, y;
     int hp;
-    float sx = x(sx);
-    float sy = y(sy);
-    float hp = hp(shp);
+
+    BlockData(float sx, float sy, int shp)
+    {
+        x = sx;
+        y = sy;
+        hp = shp;
+    }
 };
 
 class GameState
