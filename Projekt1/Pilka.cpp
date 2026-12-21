@@ -154,3 +154,12 @@ void Pilka::update()
     przesun();
     granice();
 }
+
+void Pilka::reset(sf::Vector2f pos, sf::Vector2f vel)
+{
+    x = pos.x;
+    y = pos.y;
+    vx = vel.x;
+    vy = vel.y;
+    pilka.setPosition({x, y});
+}

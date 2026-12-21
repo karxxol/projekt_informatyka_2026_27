@@ -78,3 +78,10 @@ void Paletka::update()
         przesunPrawo();
     }
 }
+
+void Paletka::setPosition(sf::Vector2f pos)
+{
+    x = pos.x;
+    y = pos.y;
+    paletka.setPosition({x, y});
+}

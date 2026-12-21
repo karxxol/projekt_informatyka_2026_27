@@ -29,6 +29,7 @@ public:
     void odbijY();
     void granice();
     void update();
+    void reset(sf::Vector2f pos, sf::Vector2f vel);
 
     bool kolizjaPaletka(const Paletka& p);
     bool kolizjaBlok(const Blok& b);

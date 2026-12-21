@@ -25,5 +25,6 @@ public:
     void granice();
     void rysuj(sf::RenderTarget &target);
     void update();
+    void setPosition(sf::Vector2f pos);
 };
 

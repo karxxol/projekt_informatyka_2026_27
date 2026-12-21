@@ -46,13 +46,26 @@ int main()
 					{
 						currentState = StanGry::Playing;
 					}
+
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 1)
+					{
+						if(gamestate.loadFromFile("zapis.txt"))
+                        {
+                            gamestate.apply(game.getPaletka(), game.getPilka(), game.getBloki());
+                            currentState = StanGry::Playing;
+                        }
+                        else
+                        {
+                            std::cout << "Brak pliku zapis.txt\n";
+                        }
+					}
 						
-					if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 1)
+					if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2)
 					{
 						currentState = StanGry::Scores;
 					}
 						
-					if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2)
+					if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 3)
 					{
 						currentState = StanGry::Exiting;
 					}

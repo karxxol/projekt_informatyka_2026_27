@@ -29,4 +29,6 @@ class GameState
     public:
     void capture(const Paletka& p, const Pilka& b, const std::vector<Blok>& s);
     bool saveToFile(const std::string& filename);
+    bool loadFromFile(const std::string& filename);
+    void apply(Paletka& p, Pilka& b, std::vector<Blok>& bloki);
 };
