@@ -1,6 +1,8 @@
 #pragma once
 #include <SFML/Window.hpp>
 #include <vector>
+#include <string>
+#include <fstream>
 #include "Game.h"
 
 struct BlockData
@@ -26,4 +28,5 @@ class GameState
 
     public:
     void capture(const Paletka& p, const Pilka& b, const std::vector<Blok>& s);
+    bool saveToFile(const std::string& filename);
 };

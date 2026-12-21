@@ -1,5 +1,4 @@
 #include "Game.h"
-#include <iostream>
 
 Game::Game():
     m_czyPrzegrana(false),
@@ -87,4 +86,3 @@ std::vector<Blok>& Game::getBloki()
 {
     return m_bloki;
 }
-

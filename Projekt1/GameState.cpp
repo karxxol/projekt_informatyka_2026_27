@@ -25,8 +25,22 @@ void GameState::capture(const Paletka& p, const Pilka& b, const std::vector<Blok
     
 }
 
-/* bool saveToFIle(const std::string& savegame.txt)
+bool GameState::saveToFile(const std::string& filename)
 {
-    std::ofstream file(savegame.txt)
+    std::ofstream file(filename);
+
+    if(!file.is_open())
+    {
+        return false;
+    }
+
+    file << paddlePosition.x << " " << paddlePosition.y << "\n";
+    file << ballPosition.x << " " << ballPosition.y << " " << ballVelocity.x << " " << ballVelocity.y << "\n";
+    file << blocks.size() << "\n";
+    for (const auto& block : blocks)
+    {
+        file << block.x << " " << block.y << " " << block.hp << "\n";
+    }
+    file.close();
+    return true;
 }
-*/

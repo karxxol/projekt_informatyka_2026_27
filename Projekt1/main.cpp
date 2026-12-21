@@ -68,9 +68,11 @@ int main()
                     currentState = StanGry::Menu;
                 }
 
-                if (keyPressed->scancode == sf::Keyboard::Scancode::P && currentState == StanGry::Playing)
+                if (keyPressed->scancode == sf::Keyboard::Scancode::F5 && currentState == StanGry::Playing)
                 {
                     gamestate.capture(game.getPaletka(), game.getPilka(), game.getBloki());
+                    gamestate.saveToFile("zapis.txt");
+                    std::cout << "Gra Zapisana!\n";
                 }
             }	
         }
