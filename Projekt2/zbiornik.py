@@ -67,7 +67,7 @@ class TankSimulation:
                     self.is_filling = False; self.is_draining = False
                     
     def update(self):
-        self.filling_speed = self.flow_rate - ((self.current_level / 2) * 0.01)
+        self.filling_speed = self.flow_rate
         self.draining_speed = self.flow_rate + (self.current_level * 0.01)
         
         if self.is_filling and self.current_level < self.total_height:
